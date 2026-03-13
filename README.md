@@ -169,7 +169,7 @@ Reinicia Tomcat después de editar.
 | Rol | Email | Contraseña |
 |---|---|---|
 | Administrador | admin@untec.cl | admin123 |
-| Usuario | usuario@untec.cl | user123 |
+| Usuario | usuario@untec.cl | admin123 |
 
 ---
 
