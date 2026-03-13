@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>UNTEC Biblioteca Digital</display-name>
+<listener>
+    <listener-class>cl.untec.biblioteca.util.AppContextListener</listener-class>
+</listener>
+
+    <!-- Parámetros de configuración de base de datos -->
+    <context-param>
+        <param-name>db.url</param-name>
+        <param-value>jdbc:mariadb://localhost:3306/biblioteca_untec?useUnicode=true&amp;characterEncoding=UTF-8</param-value>
+    </context-param>
+    <context-param>
+        <param-name>db.user</param-name>
+        <param-value>root</param-value>
+    </context-param>
+    <context-param>
+        <param-name>db.password</param-name>
+        <param-value>123456</param-value>
+    </context-param>
+    <context-param>
+        <param-name>db.driver</param-name>
+        <param-value>org.mariadb.jdbc.Driver</param-value>
+    </context-param>
+
+    <!-- Servlet de inicio - Página principal -->
+    <servlet>
+        <servlet-name>IndexServlet</servlet-name>
+        <servlet-class>cl.untec.biblioteca.controller.IndexServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>IndexServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+        <url-pattern>/index</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet de Autenticación -->
+    <servlet>
+        <servlet-name>AuthServlet</servlet-name>
+        <servlet-class>cl.untec.biblioteca.controller.AuthServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AuthServlet</servlet-name>
+        <url-pattern>/auth/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet de Registro -->
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>cl.untec.biblioteca.controller.RegisterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RegisterServlet</servlet-name>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet de Libros (Admin) -->
+    <servlet>
+        <servlet-name>LibroServlet</servlet-name>
+        <servlet-class>cl.untec.biblioteca.controller.LibroServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LibroServlet</servlet-name>
+        <url-pattern>/admin/libros</url-pattern>
+        <url-pattern>/admin/libros/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet de Préstamos (Admin) -->
+    <servlet>
+        <servlet-name>PrestamoServlet</servlet-name>
+        <servlet-class>cl.untec.biblioteca.controller.PrestamoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PrestamoServlet</servlet-name>
+        <url-pattern>/admin/prestamos</url-pattern>
+        <url-pattern>/admin/prestamos/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet de Catálogo (Usuario) -->
+    <servlet>
+        <servlet-name>CatalogoServlet</servlet-name>
+        <servlet-class>cl.untec.biblioteca.controller.CatalogoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CatalogoServlet</servlet-name>
+        <url-pattern>/usuario/catalogo</url-pattern>
+        <url-pattern>/usuario/catalogo/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet de Mis Préstamos (Usuario) -->
+    <servlet>
+        <servlet-name>MisPrestamosServlet</servlet-name>
+        <servlet-class>cl.untec.biblioteca.controller.MisPrestamosServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>MisPrestamosServlet</servlet-name>
+        <url-pattern>/usuario/mis-prestamos</url-pattern>
+    </servlet-mapping>
+
+    <!-- Página de bienvenida -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Manejo de errores -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/views/error/403.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/error/404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/error/500.jsp</location>
+    </error-page>
+
+    <!-- Configuración de sesión (30 minutos) -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+    </session-config>
+
+</web-app>
